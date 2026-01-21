@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Aula 45: Provérbios e Frases Famosas em Inglês</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* --- RESET E BASE --- */
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f2f5;
+            color: #333;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 20px 15px;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+        }
+
+        /* --- TIPOGRAFIA --- */
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #3498db;
+            line-height: 1.3;
+        }
+        
+        h2, h3, h4 { color: #2c3e50; margin-top: 25px; }
+        h3 { color: #34495e; font-size: 1.25rem; border-left: 4px solid #3498db; padding-left: 10px; }
+        h4 { color: #c0392b; font-size: 1.1rem; margin-bottom: 10px; }
+        
+        p, li { font-size: 1rem; margin-bottom: 10px; }
+        
+        .emoji-large { font-size: 1.5rem; }
+        .emoji-small { font-size: 1.2rem; }
+
+        /* --- DESTAQUES E CAIXAS --- */
+        .theme-intro, .nota-gramatical, .nota-dica, .secao-exercicios, .extra-task {
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border-left: 5px solid transparent;
+        }
+
+        .theme-intro { background-color: #eaf2f8; border-left-color: #3498db; }
+        .nota-gramatical { background-color: #ecf0f1; border-left-color: #f39c12; }
+        .nota-dica { background-color: #e8f6f3; border-left-color: #16a085; }
+        .extra-task { background-color: #f5eef8; border-left-color: #9b59b6; }
+        .secao-exercicios { background-color: #fff8e1; border-left-color: #f39c12; }
+
+        .example-word { color: #2980b9; font-weight: 700; }
+        
+        /* --- ESTILOS DE IPA E PRONÚNCIA --- */
+        code, .ipa-symbol {
+            font-family: 'Roboto Mono', monospace;
+            background-color: #f1f1f1;
+            padding: 2px 4px;
+            border-radius: 4px;
+            color: #e74c3c;
+            font-size: 0.9em;
+        }
+        
+        .character-portuguese-phonetics {
+            display: block;
+            color: #27ae60;
+            font-style: italic;
+            font-size: 0.85em;
+            margin-top: 2px;
+        }
+
+        /* --- PROVÉRBIOS: GRID DE CARDS (Substituindo Tabela) --- */
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        @media (min-width: 600px) {
+            .vocab-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .vocab-item {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+            transition: transform 0.2s;
+        }
+        
+        .vocab-item:active { transform: scale(0.98); background-color: #fdfdfd; }
+
+        .vocab-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed #eee;
+        }
+
+        .vocab-en {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #2c3e50;
+            line-height: 1.3;
+            width: 85%;
+        }
+
+        .vocab-pt {
+            font-size: 0.95rem;
+            color: #27ae60;
+            font-weight: 600;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .vocab-context {
+            font-size: 0.85rem;
+            color: #7f8c8d;
+            margin-bottom: 10px;
+            display: block;
+            font-style: italic;
+        }
+
+        .vocab-example {
+            font-size: 0.95rem;
+            color: #333;
+            background-color: #f9f9f9;
+            padding: 8px;
+            border-radius: 6px;
+            margin-top: auto; /* Empurra para o fundo se o card crescer */
+        }
+
+        /* --- DIÁLOGOS (CARDS) --- */
+        .dialogue-card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+            border-left: 4px solid #3498db;
+        }
+
+        .dialogue-title {
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+            display: block;
+            border-bottom: 1px dashed #eee;
+            padding-bottom: 5px;
+        }
+
+        .dialogue-line {
+            margin-bottom: 10px;
+        }
+
+        .speaker {
+            font-weight: 600;
+            color: #e67e22;
+            font-size: 0.9rem;
+            margin-right: 5px;
+        }
+
+        /* --- BOTÃO DE NAVEGAÇÃO --- */
+        .nav-btn {
+            display: block;
+            width: 100%;
+            background-color: #34495e;
+            color: white;
+            text-align: center;
+            padding: 12px;
+            margin: 10px 0;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .nav-btn:hover { background-color: #2c3e50; }
+
+        /* --- BOTÕES DE ÁUDIO --- */
+        .audio-btn-round {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            cursor: pointer;
+            flex-shrink: 0;
+            box-shadow: 0 2px 5px rgba(52, 152, 219, 0.3);
+        }
+        .audio-btn-round:active { background-color: #2980b9; }
+
+        .audio-btn-inline {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            vertical-align: middle;
+            margin-left: 5px;
+            padding: 0 5px;
+        }
+
+        /* --- GABARITO E EXERCÍCIOS --- */
+        .table-responsive-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border: 1px solid #eee;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 100%; 
+        }
+
+        th {
+            background-color: #34495e;
+            color: white;
+            padding: 10px;
+            font-size: 0.9rem;
+            text-align: left;
+        }
+
+        td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #eee;
+            vertical-align: top;
+            font-size: 0.9rem;
+        }
+
+        tr:nth-child(even) { background-color: #f9f9f9; }
+
+        .exercise-list {
+            list-style-type: decimal;
+            padding-left: 20px;
+        }
+        .exercise-list li {
+            margin-bottom: 10px;
+        }
+
+        details.gabarito {
+            margin-top: 20px;
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 10px;
+        }
+        
+        details.gabarito summary {
+            font-weight: bold;
+            cursor: pointer;
+            color: #2c3e50;
+            padding: 10px;
+            list-style: none;
+        }
+        
+        details.gabarito summary::after { content: " 👇"; }
+        details.gabarito[open] summary::after { content: " 👆"; }
+
+        .gabarito-content {
+            padding: 15px;
+            border-top: 1px solid #ddd;
+            color: #555;
+        }
+
+        .quiz-options {
+            list-style-type: lower-alpha;
+            padding-left: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Botão Navegação Topo -->
+        <a href="https://espaco-liberdade.github.io/inglesipa/" class="nav-btn">⬅ Voltar ao Menu</a>
+
+        <h1>Aula 45: Provérbios e Frases Famosas em Inglês <span class="emoji-large">📜💡</span><br><span style="font-size: 0.8em; font-weight: normal;">(Proverbs and Famous Phrases in English)</span></h1>
+
+        <div class="theme-intro">
+            <p>Bem-vindo(a) à Aula 45! <span class="emoji-small">✨</span></p>
+            <p><strong>Objetivo:</strong> Nesta aula, vamos explorar o rico universo dos <strong>provérbios e frases famosas</strong> em inglês. Compreender e usar essas expressões pode <strong>enriquecer sua comunicação, ajudá-lo(a) a soar mais natural e a entender melhor as nuances culturais</strong> da língua inglesa. Prepare-se para descobrir a sabedoria popular e citações que marcaram gerações! <span class="emoji-small">🗣️🌍📖</span></p>
+        </div>
+
+        <h2>45.1 Sabedoria em Palavras: 30 Provérbios e Citações Comuns</h2>
+        <p>Abaixo você encontra uma seleção de provérbios essenciais. Toque no ícone de áudio para ouvir a frase em inglês.</p>
+
+        <div class="vocab-grid">
+            <!-- 1 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">An apple a day keeps the doctor away.</span>
+                    <button class="audio-btn-round" onclick="playAudio('An apple a day keeps the doctor away.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Uma maçã por dia mantém o médico longe.</span>
+                <span class="vocab-context">Contexto: Incentivar hábitos alimentares saudáveis.</span>
+                <div class="vocab-example">
+                    Ex: My grandma always says, "An apple a day keeps the doctor away."
+                    <br><span class="vocab-ipa">/ən ˈæpl ə deɪ.../</span>
+                </div>
+            </div>
+            <!-- 2 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">Practice makes perfect.</span>
+                    <button class="audio-btn-round" onclick="playAudio('Practice makes perfect.')">🔊</button>
+                </div>
+                <span class="vocab-pt">A prática leva à perfeição.</span>
+                <span class="vocab-context">Contexto: Incentivar a prática constante.</span>
+                <div class="vocab-example">
+                    Ex: Don't worry if it's hard at first; practice makes perfect.
+                    <br><span class="vocab-ipa">/ˈpræktɪs meɪks ˈpɜːrfɪkt/</span>
+                </div>
+            </div>
+            <!-- 3 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">All that glitters is not gold.</span>
+                    <button class="audio-btn-round" onclick="playAudio('All that glitters is not gold.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Nem tudo que reluz é ouro.</span>
+                <span class="vocab-context">Contexto: Alertar que as aparências podem enganar.</span>
+                <div class="vocab-example">
+                    Ex: Be careful with that offer; all that glitters is not gold.
+                    <br><span class="vocab-ipa">/ɔːl ðæt ˈɡlɪtərz.../</span>
+                </div>
+            </div>
+            <!-- 4 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">Better late than never.</span>
+                    <button class="audio-btn-round" onclick="playAudio('Better late than never.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Antes tarde do que nunca.</span>
+                <span class="vocab-context">Contexto: É melhor fazer algo tarde do que não fazer.</span>
+                <div class="vocab-example">
+                    Ex: He finally apologized. Well, better late than never.
+                    <br><span class="vocab-ipa">/ˈbetər leɪt ðæn ˈnevər/</span>
+                </div>
+            </div>
+            <!-- 5 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">Easy come, easy go.</span>
+                    <button class="audio-btn-round" onclick="playAudio('Easy come, easy go.')">🔊</button>
+                </div>
+                <span class="vocab-pt">O que vem fácil, vai fácil.</span>
+                <span class="vocab-context">Contexto: Coisas obtidas sem esforço são perdidas facilmente.</span>
+                <div class="vocab-example">
+                    Ex: He won some money and spent it all. Easy come, easy go.
+                    <br><span class="vocab-ipa">/ˈiːzi kʌm ˈiːzi ɡoʊ/</span>
+                </div>
+            </div>
+            <!-- 6 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">Look before you leap.</span>
+                    <button class="audio-btn-round" onclick="playAudio('Look before you leap.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Pense antes de agir.</span>
+                <span class="vocab-context">Contexto: Aconselhar cautela antes de decidir.</span>
+                <div class="vocab-example">
+                    Ex: You should consider all options. Look before you leap.
+                    <br><span class="vocab-ipa">/lʊk bɪˈfɔːr juː liːp/</span>
+                </div>
+            </div>
+            <!-- 7 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">Honesty is the best policy.</span>
+                    <button class="audio-btn-round" onclick="playAudio('Honesty is the best policy.')">🔊</button>
+                </div>
+                <span class="vocab-pt">A honestidade é a melhor política.</span>
+                <span class="vocab-context">Contexto: Enfatizar a importância de ser honesto.</span>
+                <div class="vocab-example">
+                    Ex: Always tell the truth; honesty is the best policy.
+                    <br><span class="vocab-ipa">/ˈɑːnəsti ɪz ðə best ˈpɑːləsi/</span>
+                </div>
+            </div>
+            <!-- 8 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">Actions speak louder than words.</span>
+                    <button class="audio-btn-round" onclick="playAudio('Actions speak louder than words.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Ações falam mais alto que palavras.</span>
+                <span class="vocab-context">Contexto: O que você faz é mais importante do que o que diz.</span>
+                <div class="vocab-example">
+                    Ex: He promised to help, but didn't. Actions speak louder than words.
+                    <br><span class="vocab-ipa">/ˈækʃənz spiːk ˈlaʊdər.../</span>
+                </div>
+            </div>
+            <!-- 9 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">Two heads are better than one.</span>
+                    <button class="audio-btn-round" onclick="playAudio('Two heads are better than one.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Duas cabeças pensam melhor que uma.</span>
+                <span class="vocab-context">Contexto: Trabalho em equipe.</span>
+                <div class="vocab-example">
+                    Ex: Let's discuss this; two heads are better than one.
+                    <br><span class="vocab-ipa">/tuː hedz ɑːr ˈbetər ðæn wʌn/</span>
+                </div>
+            </div>
+            <!-- 10 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">Where there's a will, there's a way.</span>
+                    <button class="audio-btn-round" onclick="playAudio('Where there\'s a will, there\'s a way.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Querer é poder.</span>
+                <span class="vocab-context">Contexto: Persistência.</span>
+                <div class="vocab-example">
+                    Ex: It's difficult, but where there's a will, there's a way.
+                    <br><span class="vocab-ipa">/wer ðerz ə wɪl ðerz ə weɪ/</span>
+                </div>
+            </div>
+            <!-- 11 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">Don't count your chickens before they hatch.</span>
+                    <button class="audio-btn-round" onclick="playAudio('Don\'t count your chickens before they hatch.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Não conte com o ovo na galinha.</span>
+                <span class="vocab-context">Contexto: Não planejar com base no incerto.</span>
+                <div class="vocab-example">
+                    Ex: Don't count your chickens before they hatch.
+                    <br><span class="vocab-ipa">/doʊnt kaʊnt jɔːr ˈtʃɪkɪnz.../</span>
+                </div>
+            </div>
+            <!-- 12 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">The early bird catches the worm.</span>
+                    <button class="audio-btn-round" onclick="playAudio('The early bird catches the worm.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Deus ajuda quem cedo madruga.</span>
+                <span class="vocab-context">Contexto: Agir cedo traz sucesso.</span>
+                <div class="vocab-example">
+                    Ex: The early bird catches the worm!
+                    <br><span class="vocab-ipa">/ði ˈɜːrli bɜːrd ˈkætʃɪz.../</span>
+                </div>
+            </div>
+            <!-- 13 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">When in Rome, do as the Romans do.</span>
+                    <button class="audio-btn-round" onclick="playAudio('When in Rome, do as the Romans do.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Em Roma, faça como os romanos.</span>
+                <span class="vocab-context">Contexto: Siga os costumes locais.</span>
+                <div class="vocab-example">
+                    Ex: When in Rome, do as the Romans do.
+                    <br><span class="vocab-ipa">/wen ɪn roʊm duː æz.../</span>
+                </div>
+            </div>
+            <!-- 14 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">Every cloud has a silver lining.</span>
+                    <button class="audio-btn-round" onclick="playAudio('Every cloud has a silver lining.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Há males que vêm para o bem.</span>
+                <span class="vocab-context">Contexto: Otimismo em situações ruins.</span>
+                <div class="vocab-example">
+                    Ex: Every cloud has a silver lining.
+                    <br><span class="vocab-ipa">/ˈevri klaʊd hæz ə ˈsɪlvər ˈlaɪnɪŋ/</span>
+                </div>
+            </div>
+            <!-- 15 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">Don't put all your eggs in one basket.</span>
+                    <button class="audio-btn-round" onclick="playAudio('Don\'t put all your eggs in one basket.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Não coloque todos os seus ovos na mesma cesta.</span>
+                <span class="vocab-context">Contexto: Diversificar riscos.</span>
+                <div class="vocab-example">
+                    Ex: Don't put all your eggs in one basket.
+                    <br><span class="vocab-ipa">/doʊnt pʊt ɔːl jɔːr eɡz.../</span>
+                </div>
+            </div>
+            <!-- 16 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">A picture is worth a thousand words.</span>
+                    <button class="audio-btn-round" onclick="playAudio('A picture is worth a thousand words.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Uma imagem vale mais que mil palavras.</span>
+                <span class="vocab-context">Contexto: O poder visual.</span>
+                <div class="vocab-example">
+                    Ex: A picture is worth a thousand words.
+                    <br><span class="vocab-ipa">/ə ˈpɪktʃər ɪz wɜːrθ.../</span>
+                </div>
+            </div>
+            <!-- 17 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">Beggars can't be choosers.</span>
+                    <button class="audio-btn-round" onclick="playAudio('Beggars can\'t be choosers.')">🔊</button>
+                </div>
+                <span class="vocab-pt">A cavalo dado não se olham os dentes.</span>
+                <span class="vocab-context">Contexto: Aceitar o que é oferecido.</span>
+                <div class="vocab-example">
+                    Ex: I know it's not perfect, but beggars can't be choosers.
+                    <br><span class="vocab-ipa">/ˈbeɡərz kænt biː ˈtʃuːzərz/</span>
+                </div>
+            </div>
+            <!-- 18 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">Birds of a feather flock together.</span>
+                    <button class="audio-btn-round" onclick="playAudio('Birds of a feather flock together.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Os iguais se atraem.</span>
+                <span class="vocab-context">Contexto: Grupos de pessoas similares.</span>
+                <div class="vocab-example">
+                    Ex: Birds of a feather flock together.
+                    <br><span class="vocab-ipa">/bɜːrdz əv ə ˈfeðər.../</span>
+                </div>
+            </div>
+            <!-- 19 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">Curiosity killed the cat.</span>
+                    <button class="audio-btn-round" onclick="playAudio('Curiosity killed the cat.')">🔊</button>
+                </div>
+                <span class="vocab-pt">A curiosidade matou o gato.</span>
+                <span class="vocab-context">Contexto: Perigo de ser muito curioso.</span>
+                <div class="vocab-example">
+                    Ex: Don't ask too many questions; curiosity killed the cat.
+                    <br><span class="vocab-ipa">/ˌkjʊriˈɑːsəti kɪld ðə kæt/</span>
+                </div>
+            </div>
+            <!-- 20 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">Don't judge a book by its cover.</span>
+                    <button class="audio-btn-round" onclick="playAudio('Don\'t judge a book by its cover.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Não julgue um livro pela capa.</span>
+                <span class="vocab-context">Contexto: Aparências enganam.</span>
+                <div class="vocab-example">
+                    Ex: Don't judge a book by its cover.
+                    <br><span class="vocab-ipa">/doʊnt dʒʌdʒ ə bʊk.../</span>
+                </div>
+            </div>
+            <!-- 21 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">A watched pot never boils.</span>
+                    <button class="audio-btn-round" onclick="playAudio('A watched pot never boils.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Quem espera, desespera.</span>
+                <span class="vocab-context">Contexto: Ansiedade e tempo.</span>
+                <div class="vocab-example">
+                    Ex: A watched pot never boils.
+                    <br><span class="vocab-ipa">/ə wɑːtʃt pɑːt ˈnevər bɔɪlz/</span>
+                </div>
+            </div>
+            <!-- 22 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">The pen is mightier than the sword.</span>
+                    <button class="audio-btn-round" onclick="playAudio('The pen is mightier than the sword.')">🔊</button>
+                </div>
+                <span class="vocab-pt">A caneta é mais poderosa que a espada.</span>
+                <span class="vocab-context">Contexto: Poder das palavras.</span>
+                <div class="vocab-example">
+                    Ex: The pen is mightier than the sword.
+                    <br><span class="vocab-ipa">/ðə pen ɪz ˈmaɪtiər ðæn.../</span>
+                </div>
+            </div>
+            <!-- 23 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">Fortune favors the bold.</span>
+                    <button class="audio-btn-round" onclick="playAudio('Fortune favors the bold.')">🔊</button>
+                </div>
+                <span class="vocab-pt">A sorte favorece os corajosos.</span>
+                <span class="vocab-context">Contexto: Coragem traz sucesso.</span>
+                <div class="vocab-example">
+                    Ex: He took a big risk, but fortune favors the bold.
+                    <br><span class="vocab-ipa">/ˈfɔːrtʃən ˈfeɪvərz ðə boʊld/</span>
+                </div>
+            </div>
+            <!-- 24 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">Hope for the best, prepare for the worst.</span>
+                    <button class="audio-btn-round" onclick="playAudio('Hope for the best, prepare for the worst.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Espere o melhor, prepare-se para o pior.</span>
+                <span class="vocab-context">Contexto: Otimismo e preparação.</span>
+                <div class="vocab-example">
+                    Ex: Hope for the best, prepare for the worst.
+                    <br><span class="vocab-ipa">/hoʊp fər ðə best.../</span>
+                </div>
+            </div>
+            <!-- 25 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">If it ain't broke, don't fix it.</span>
+                    <button class="audio-btn-round" onclick="playAudio('If it ain\'t broke, don\'t fix it.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Em time que está ganhando não se mexe.</span>
+                <span class="vocab-context">Contexto: Não mudar o que funciona.</span>
+                <div class="vocab-example">
+                    Ex: If it ain't broke, don't fix it.
+                    <br><span class="vocab-ipa">/ɪf ɪt eɪnt broʊk.../</span>
+                </div>
+            </div>
+            <!-- 26 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">Necessity is the mother of invention.</span>
+                    <button class="audio-btn-round" onclick="playAudio('Necessity is the mother of invention.')">🔊</button>
+                </div>
+                <span class="vocab-pt">A necessidade é a mãe da invenção.</span>
+                <span class="vocab-context">Contexto: Criatividade na necessidade.</span>
+                <div class="vocab-example">
+                    Ex: Necessity is the mother of invention.
+                    <br><span class="vocab-ipa">/nəˈsesəti ɪz ðə ˈmʌðər.../</span>
+                </div>
+            </div>
+            <!-- 27 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">No man is an island.</span>
+                    <button class="audio-btn-round" onclick="playAudio('No man is an island.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Nenhum homem é uma ilha.</span>
+                <span class="vocab-context">Contexto: Interdependência.</span>
+                <div class="vocab-example">
+                    Ex: You should ask for help; no man is an island.
+                    <br><span class="vocab-ipa">/noʊ mæn ɪz ən ˈaɪlənd/</span>
+                </div>
+            </div>
+            <!-- 28 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">The squeaky wheel gets the grease.</span>
+                    <button class="audio-btn-round" onclick="playAudio('The squeaky wheel gets the grease.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Quem não chora não mama.</span>
+                <span class="vocab-context">Contexto: Reclamar gera resultados.</span>
+                <div class="vocab-example">
+                    Ex: The squeaky wheel gets the grease.
+                    <br><span class="vocab-ipa">/ðə ˈskwiːki wiːl ɡets.../</span>
+                </div>
+            </div>
+            <!-- 29 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">Two wrongs don't make a right.</span>
+                    <button class="audio-btn-round" onclick="playAudio('Two wrongs don\'t make a right.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Um erro não justifica o outro.</span>
+                <span class="vocab-context">Contexto: Ética e vingança.</span>
+                <div class="vocab-example">
+                    Ex: Two wrongs don't make a right.
+                    <br><span class="vocab-ipa">/tuː rɔːŋz doʊnt meɪk.../</span>
+                </div>
+            </div>
+            <!-- 30 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">You can't make an omelet without breaking eggs.</span>
+                    <button class="audio-btn-round" onclick="playAudio('You can\'t make an omelet without breaking eggs.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Não se faz omelete sem quebrar os ovos.</span>
+                <span class="vocab-context">Contexto: Sacrifícios necessários.</span>
+                <div class="vocab-example">
+                    Ex: You can't make an omelet without breaking eggs.
+                    <br><span class="vocab-ipa">/juː kænt meɪk ən ˈɑːmlət.../</span>
+                </div>
+            </div>
+        </div>
+
+        <h2>45.2 Mini-Diálogos com Provérbios</h2>
+        <p>Veja como esses provérbios podem ser usados em conversas cotidianas.</p>
+
+        <!-- Diálogos -->
+        <div class="dialogue-card">
+            <span class="dialogue-title">Diálogo 1: Conselho de Carreira</span>
+            <div class="dialogue-line"><span class="speaker">Alex:</span> I want to apply for that manager position, but I'm not sure I'm ready.</div>
+            <div class="dialogue-line"><span class="speaker">Maria:</span> You should go for it! Remember, <span class="example-word">fortune favors the bold</span>. <button class="audio-btn-inline" onclick="playAudio('You should go for it! Remember, fortune favors the bold.')">🔊</button></div>
+        </div>
+
+        <div class="dialogue-card">
+            <span class="dialogue-title">Diálogo 2: Planejando um Evento</span>
+            <div class="dialogue-line"><span class="speaker">Carlos:</span> This is too much work for one person.</div>
+            <div class="dialogue-line"><span class="speaker">Sofia:</span> I agree. Let's ask Julia and Mark to help. <span class="example-word">Two heads are better than one</span>. <button class="audio-btn-inline" onclick="playAudio('I agree. Let\'s ask Julia and Mark to help. Two heads are better than one.')">🔊</button></div>
+        </div>
+
+        <div class="dialogue-card">
+            <span class="dialogue-title">Diálogo 3: Uma Oferta Suspeita</span>
+            <div class="dialogue-line"><span class="speaker">Leo:</span> This website is offering a free vacation! It seems too good to be true.</div>
+            <div class="dialogue-line"><span class="speaker">Mia:</span> Be careful. <span class="example-word">All that glitters is not gold</span>. <button class="audio-btn-inline" onclick="playAudio('Be careful. All that glitters is not gold.')">🔊</button></div>
+        </div>
+
+        <div class="dialogue-card">
+            <span class="dialogue-title">Diálogo 4: Após uma Decepção</span>
+            <div class="dialogue-line"><span class="speaker">Ben:</span> I can't believe I didn't get the promotion.</div>
+            <div class="dialogue-line"><span class="speaker">Sara:</span> I'm sorry to hear that. But hey, <span class="example-word">every cloud has a silver lining</span>. Maybe a better opportunity will come along. <button class="audio-btn-inline" onclick="playAudio('I\'m sorry to hear that. But hey, every cloud has a silver lining.')">🔊</button></div>
+        </div>
+
+        <div class="dialogue-card">
+            <span class="dialogue-title">Diálogo 5: Falando sobre um Novo Colega</span>
+            <div class="dialogue-line"><span class="speaker">David:</span> I'm not sure about the new guy. He seems a bit strange.</div>
+            <div class="dialogue-line"><span class="speaker">Laura:</span> Let's give him a chance. You can't <span class="example-word">judge a book by its cover</span>. <button class="audio-btn-inline" onclick="playAudio('Let\'s give him a chance. You can\'t judge a book by its cover.')">🔊</button></div>
+        </div>
+
+        <div class="dialogue-card">
+            <span class="dialogue-title">Diálogo 6: Cansado de Esperar</span>
+            <div class="dialogue-line"><span class="speaker">Mark:</span> I've been waiting for this download for 20 minutes!</div>
+            <div class="dialogue-line"><span class="speaker">Julia:</span> Just go do something else for a bit. <span class="example-word">A watched pot never boils</span>. <button class="audio-btn-inline" onclick="playAudio('Just go do something else for a bit. A watched pot never boils.')">🔊</button></div>
+        </div>
+
+        <div class="dialogue-card">
+            <span class="dialogue-title">Diálogo 7: Vingança</span>
+            <div class="dialogue-line"><span class="speaker">Peter:</span> He was rude to me, so I'm going to be rude back to him.</div>
+            <div class="dialogue-line"><span class="speaker">Susan:</span> That's not a good idea. <span class="example-word">Two wrongs don't make a right</span>. <button class="audio-btn-inline" onclick="playAudio('That\'s not a good idea. Two wrongs don\'t make a right.')">🔊</button></div>
+        </div>
+
+        <div class="dialogue-card">
+            <span class="dialogue-title">Diálogo 8: Um Grande Projeto</span>
+            <div class="dialogue-line"><span class="speaker">Manager:</span> This restructuring will be difficult and some people might be unhappy.</div>
+            <div class="dialogue-line"><span class="speaker">Assistant:</span> I understand, but <span class="example-word">you can't make an omelet without breaking eggs</span>. <button class="audio-btn-inline" onclick="playAudio('I understand, but you can\'t make an omelet without breaking eggs.')">🔊</button></div>
+        </div>
+
+        <div class="dialogue-card">
+            <span class="dialogue-title">Diálogo 9: Alguém Reclamando</span>
+            <div class="dialogue-line"><span class="speaker">Ana:</span> John is complaining to the boss again.</div>
+            <div class="dialogue-line"><span class="speaker">Ben:</span> Well, you know what they say: <span class="example-word">the squeaky wheel gets the grease</span>. He'll probably get what he wants. <button class="audio-btn-inline" onclick="playAudio('Well, you know what they say: the squeaky wheel gets the grease.')">🔊</button></div>
+        </div>
+
+        <div class="dialogue-card">
+            <span class="dialogue-title">Diálogo 10: Aprendendo um Idioma</span>
+            <div class="dialogue-line"><span class="speaker">Carlos:</span> I feel like I'm not improving.</div>
+            <div class="dialogue-line"><span class="speaker">Sofia:</span> Just keep studying every day. <span class="example-word">Practice makes perfect</span>. <button class="audio-btn-inline" onclick="playAudio('Just keep studying every day. Practice makes perfect.')">🔊</button></div>
+        </div>
+
+        <section id="exercicios-finais" class="secao-exercicios">
+            <h3>45.3 Atividades Práticas 📝</h3>
+            <h4>Parte 1: Associação de Provérbios</h4>
+            <p>Instruções: Combine o provérbio com a situação que melhor o descreve.</p>
+            
+            <div class="table-responsive-wrapper">
+                <table>
+                    <thead><tr><th>Provérbio</th><th>Situação</th></tr></thead>
+                    <tbody>
+                        <tr><td>1. Actions speak louder than words.</td><td>A. Ele disse que ajudaria, mas não apareceu.</td></tr>
+                        <tr><td>2. Don't count your chickens before they hatch.</td><td>B. Ela está planejando gastar o dinheiro do bônus antes de recebê-lo.</td></tr>
+                        <tr><td>3. Every cloud has a silver lining.</td><td>C. Perdi meu emprego, mas isso me deu a chance de começar meu próprio negócio.</td></tr>
+                        <tr><td>4. Better late than never.</td><td>D. Ele se desculpou uma semana depois, mas pelo menos ele se desculpou.</td></tr>
+                        <tr><td>5. Don't put all your eggs in one basket.</td><td>E. É melhor diversificar seus investimentos em vez de colocar todo o dinheiro em uma só ação.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <details class="gabarito">
+                <summary>Ver Respostas (Parte 1)</summary>
+                <div class="gabarito-content">
+                    <p>1-A, 2-B, 3-C, 4-D, 5-E</p>
+                </div>
+            </details>
+
+            <h4>Parte 2: Qual Provérbio Usar?</h4>
+            <p>Instruções: Leia a situação e escolha o provérbio mais adequado.</p>
+            <ol class="exercise-list">
+                <li>Seu amigo está muito nervoso antes de uma apresentação importante. O que você diria para desejar sorte?</li>
+                <li>Você está visitando um país onde as pessoas jantam muito tarde. Você decide se adaptar ao costume local. Qual provérbio descreve sua atitude?</li>
+                <li>Um projeto parece muito atraente e fácil no início, mas você suspeita que pode haver problemas ocultos. Qual provérbio serve como um bom aviso?</li>
+            </ol>
+            
+            <details class="gabarito">
+                <summary>Ver Respostas (Parte 2)</summary>
+                <div class="gabarito-content">
+                    <p>1. Break a leg!</p>
+                    <p>2. When in Rome, do as the Romans do.</p>
+                    <p>3. All that glitters is not gold.</p>
+                </div>
+            </details>
+        </section>
+
+        <section id="tarefa-extra" class="extra-task">
+            <h3>Tarefa Extra ✍️</h3>
+            <h4>Translate and Interpret the Text</h4>
+            <p>Read the short story below, where a grandfather gives advice to his grandson. Pay attention to the proverbs used. Then, try to translate it into Portuguese.</p>
+            <p>
+                Young Leo was excited. He had just received a small investment from his parents and was already planning how to become a millionaire. He told his grandfather, "I'm going to put all the money into this one new tech stock. It's going to be huge!"
+                <br><br>
+                His grandfather smiled kindly. "Leo," he said, "it's good to be ambitious, but remember, <span class="example-word">don't put all your eggs in one basket</span>. Diversifying is a safer strategy." Leo seemed a little disappointed. "But I've heard so many good things about it!"
+                <br><br>
+                "I know," his grandfather replied, "but <span class="example-word">all that glitters is not gold</span>. You need to do your own research. <span class="example-word">Look before you leap</span>, my boy. Don't just trust what others say."
+                <br><br>
+                A few weeks later, Leo came back. "Grandpa, you were right. I investigated the company, and it wasn't as solid as it seemed. I almost lost all my money."
+                <br><br>
+                The grandfather nodded. "It's a good lesson. You wanted to get rich quickly, but remember that <span class="example-word">easy come, easy go</span>. True success takes time and effort. As they say, <span class="example-word">practice makes perfect</span> in investing, too. You have to learn and grow."
+                <br><br>
+                "I understand," said Leo. "Thank you for the advice."
+                <br>
+                "Of course," said the grandfather. "Now, let's talk about your plans. After all, <span class="example-word">two heads are better than one</span>."
+            </p>
+            <hr>
+            <h4>Quiz</h4>
+            <p>What was the grandfather's main advice about the investment?</p>
+            <ol class="quiz-options">
+                <li>To invest all the money immediately.</li>
+                <li>To only trust what others say about the stock.</li>
+                <li>To avoid investing altogether because it's too risky.</li>
+                <li>To be cautious and not put all his resources into a single investment.</li>
+                <li>To ask his parents for more money to invest.</li>
+            </ol>
+            
+            <details class="gabarito">
+                <summary>Ver Resposta do Quiz</summary>
+                <div class="gabarito-content">
+                    Resposta Correta: <strong>d) To be cautious and not put all his resources into a single investment.</strong>
+                </div>
+            </details>
+        </section>
+
+        <section id="conclusao">
+            <h3>Conclusão 🥳</h3>
+            <p>Parabéns por concluir a Aula 45! Você explorou uma variedade de provérbios e frases famosas em inglês, entendendo seus significados e como podem ser usados para enriquecer sua comunicação e compreensão cultural. Usar essas expressões pode tornar seu inglês mais interessante e demonstrar um conhecimento mais profundo da língua.</p>
+            <p>Esta foi a última aula de conteúdo novo do Módulo 8! Continue praticando e explorando o idioma. O aprendizado é uma aventura contínua! Good luck! <span class="emoji-small">🌟📚🎉</span></p>
+        </section>
+
+        <!-- Botão Navegação Rodapé -->
+        <a href="https://espaco-liberdade.github.io/inglesipa/" class="nav-btn">⬅ Voltar ao Menu</a>
+    </div>
+
+    <!-- SCRIPT DE ÁUDIO OTIMIZADO -->
+    <script>
+        let voices = [];
+        
+        function loadVoices() {
+            voices = window.speechSynthesis.getVoices();
+        }
+
+        loadVoices();
+
+        if (window.speechSynthesis.onvoiceschanged !== undefined) {
+            window.speechSynthesis.onvoiceschanged = loadVoices;
+        }
+
+        function playAudio(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US'; // Define idioma base
+                utterance.rate = 0.85; // Velocidade um pouco mais lenta para aprendizado
+
+                if (voices.length === 0) voices = window.speechSynthesis.getVoices();
+
+                // Estratégia de seleção de voz para evitar "sotaque do sistema"
+                // 1. Tenta voz específica "Google US English" (Android) ou "Samantha" (iOS) ou "Premium"
+                // 2. Tenta qualquer voz 'en-US' que não seja localService (geralmente melhores)
+                // 3. Tenta qualquer voz 'en-US'
+                // 4. Tenta qualquer voz que comece com 'en'
+                
+                let targetVoice = voices.find(voice => 
+                    (voice.name.includes('Google') && voice.lang === 'en-US') || 
+                    (voice.name.includes('Premium') && voice.lang === 'en-US') || 
+                    (voice.name.includes('Samantha') && voice.lang === 'en-US')
+                );
+
+                if (!targetVoice) {
+                    targetVoice = voices.find(voice => voice.lang === 'en-US' && !voice.localService);
+                }
+
+                if (!targetVoice) {
+                    targetVoice = voices.find(voice => voice.lang === 'en-US');
+                }
+
+                if (!targetVoice) {
+                    targetVoice = voices.find(voice => voice.lang.startsWith('en'));
+                }
+
+                if (targetVoice) {
+                    utterance.voice = targetVoice;
+                    // Força o idioma da voz encontrada para garantir
+                    utterance.lang = targetVoice.lang; 
+                }
+
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert("Desculpe, seu navegador não suporta a reprodução de áudio.");
+            }
+        }
+    </script>
+</body>
+</html>
